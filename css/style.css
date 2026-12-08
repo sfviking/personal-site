@@ -273,13 +273,21 @@ p { font-size: 1rem; line-height: 1.75; color: var(--color-text-muted); }
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-5);
 }
+/* The aspect ratio is a minimum: the text sits in normal flow, so a card
+   grows taller rather than clipping its title when the text needs more room.
+   That only works when the card is not a scroll container, hence
+   overflow: clip (overflow: hidden stays as the fallback for older browsers).
+   min-width: 0 keeps that extra height from widening the grid column instead. */
 .dest-card {
+  min-width: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
+  overflow: clip;
   aspect-ratio: 2/3;
   position: relative;
   cursor: pointer;
-  display: block;
+  display: flex;
+  flex-direction: column;
   isolation: isolate;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
@@ -338,7 +346,8 @@ p { font-size: 1rem; line-height: 1.75; color: var(--color-text-muted); }
 .dest-card:hover .dest-card__arrow { transform: translateX(4px); }
 
 .dest-card__content {
-  position: absolute; inset: 0;
+  position: relative;
+  flex: 1;
   padding: var(--space-6);
   display: flex;
   flex-direction: column;
@@ -889,6 +898,7 @@ h2:hover .permalink,
   .home-section__grid { grid-template-columns: 1fr; gap: var(--space-6); }
 }
 @media (max-width: 640px) {
+  .dest-card { aspect-ratio: 4/5; }
   .pull-quote { padding: var(--space-6) var(--space-5); }
   .pull-quote::before { font-size: 5rem; }
   .pull-quote p { padding-left: var(--space-5); }
