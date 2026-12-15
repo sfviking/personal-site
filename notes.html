@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notes | Eirik</title>
-  <meta name="description" content="Small things I worked out, mostly the hard way, saved in case they help someone else. First up: adding a subwoofer to the Apple Studio Display.">
+  <meta name="description" content="Small things I worked out, mostly the hard way, saved in case they help someone else: a subwoofer for the Apple Studio Display, and a Luna Display iMac that sleeps with the main display.">
   <link rel="canonical" href="https://www.oeyo.net/notes.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Eirik">
   <meta property="og:title" content="Notes | Eirik">
-  <meta property="og:description" content="Small things I worked out, mostly the hard way, saved in case they help someone else. First up: adding a subwoofer to the Apple Studio Display.">
+  <meta property="og:description" content="Small things I worked out, mostly the hard way, saved in case they help someone else: a subwoofer for the Apple Studio Display, and a Luna Display iMac that sleeps with the main display.">
   <meta property="og:url" content="https://www.oeyo.net/notes.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@
     <div class="container--narrow">
       <div class="intro-section">
         <p>
-          A running list, very short for now: just the one entry below to start. Some of these took me years
+          A running list, very short for now: just two entries so far. Some of these took me years
           to figure out, some took an afternoon and a good conversation with Claude. More will follow as I have
           something worth saving.
         </p>
@@ -145,6 +145,109 @@
               <span class="tips-list__text">
                 <strong>Max volume felt weak.</strong> Loopback's per-monitor sliders had defaulted to 31&ndash;55%.
                 Expanding <strong>Options</strong> on each monitor and pulling the sliders to 100% fixed it.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="luna-display-sleep">
+      <div class="container--narrow">
+        <div class="section-header">
+          <span class="section-header__number">02</span>
+          <div class="section-header__text">
+            <span class="note-tag note-tag--systems">Mac</span>
+            <h2>Making a Luna Display iMac sleep when the main display does<a class="permalink" href="#luna-display-sleep" aria-label="Permalink to this note">#</a></h2>
+          </div>
+        </div>
+
+        <div class="note-entry">
+          <p>
+            I use an old 2014 5K iMac as a second display for my Mac Mini, through
+            <a href="https://astropad.com/product/lunadisplay/" target="_blank" rel="noopener noreferrer">Luna Display</a>
+            in Mac-to-Mac mode over a Thunderbolt cable. It works great, with one annoyance: when the Studio Display
+            went to sleep at night, the iMac next to it stayed lit. All night.
+          </p>
+          <p>
+            That's on purpose. The Luna Secondary app keeps the iMac awake so the connection doesn't drop, and Luna
+            has no setting to tie the two displays together. So I worked out a fix with <strong>Claude</strong>:
+            when the main display sleeps, turn off the iMac's display; when it wakes, turn it back on.
+          </p>
+
+          <h3>The setup</h3>
+          <p>
+            <a href="https://www.hammerspoon.org/" target="_blank" rel="noopener noreferrer">Hammerspoon</a> on the
+            main Mac watches for display sleep and wake, and sends the matching command to the iMac over SSH. One script
+            sets it all up: <a href="https://github.com/sfviking/luna-sleep-sync" target="_blank" rel="noopener noreferrer">luna-sleep-sync on GitHub</a>.
+          </p>
+          <ul class="tips-list">
+            <li>
+              <span class="tips-list__icon">1.</span>
+              <span class="tips-list__text">On the iMac, turn on <strong>System Settings &rarr; General &rarr; Sharing &rarr; Remote Login</strong>.</span>
+            </li>
+            <li>
+              <span class="tips-list__icon">2.</span>
+              <span class="tips-list__text">On the main Mac, run <code>bash setup.sh you@Your-iMac.local</code>. It sets up an SSH key, the sleep and wake scripts, Hammerspoon, and a login item.</span>
+            </li>
+            <li>
+              <span class="tips-list__icon">3.</span>
+              <span class="tips-list__text">Give Hammerspoon Accessibility permission.</span>
+            </li>
+            <li>
+              <span class="tips-list__icon">4.</span>
+              <span class="tips-list__text">Test it: run <code>pmset displaysleepnow</code> on the main Mac, wait 30 seconds, then wake it.</span>
+            </li>
+          </ul>
+
+          <h3>The gotchas</h3>
+          <ul class="tips-list">
+            <li>
+              <span class="tips-list__icon">&rarr;</span>
+              <span class="tips-list__text">
+                <strong>Don't put the iMac to sleep, just its display.</strong> My first version used
+                <code>pmset sleepnow</code>. Over Wi-Fi, nothing could wake the iMac again, and Luna dropped.
+                <code>pmset displaysleepnow</code> keeps the iMac awake and the connection up.
+              </span>
+            </li>
+            <li>
+              <span class="tips-list__icon">&rarr;</span>
+              <span class="tips-list__text">
+                <strong>Use the <code>.local</code> name, not an IP address.</strong> The router gave the iMac a new
+                address, and the hook quietly stopped working.
+              </span>
+            </li>
+            <li>
+              <span class="tips-list__icon">&rarr;</span>
+              <span class="tips-list__text">
+                <strong>Luna won't reconnect after a restart.</strong> If the Luna Secondary log says
+                <code>No route to host</code>, macOS is blocking it. In
+                <strong>Privacy &amp; Security &rarr; Local Network</strong>, turn Luna Secondary off and on again.
+                Restarting the app doesn't fix it.
+              </span>
+            </li>
+            <li>
+              <span class="tips-list__icon">&rarr;</span>
+              <span class="tips-list__text">
+                <strong>A screensaver on the iMac only.</strong> The iMac never sees a keypress, so after 20 minutes
+                its own screensaver covers the Luna picture. Turn it off on the iMac:
+                <code>defaults -currentHost write com.apple.screensaver idleTime -int 0</code>.
+              </span>
+            </li>
+            <li>
+              <span class="tips-list__icon">&rarr;</span>
+              <span class="tips-list__text">
+                <strong>The lock screen in the morning.</strong> The iMac locked while its display was off, and the lock
+                screen covered Luna. Since it only shows the Mac Mini's screen, I turned the lock off:
+                <code>sysadminctl -screenLock off -password -</code> (in a real terminal, it asks for the password).
+              </span>
+            </li>
+            <li>
+              <span class="tips-list__icon">&rarr;</span>
+              <span class="tips-list__text">
+                <strong>A one-second flicker left the iMac dark.</strong> The display went off and on, and the sleep
+                command arrived after the wake command. Now the script waits 5 seconds before turning the iMac off,
+                and cancels if the main display wakes first.
               </span>
             </li>
           </ul>
