@@ -14,8 +14,14 @@ travel/
   pacifica.html     Pacifica guide
   san-francisco.html  San Francisco guide
   norway.html       Norway guide
+notes.html          Notes
+study.html          Study guide (unlisted, noindex)
+404.html            Not-found page
 css/
   style.css         All styles
+images/             Hero photos (see images/README.md)
+robots.txt          Points crawlers at the sitemap
+sitemap.xml         Indexable pages; add new pages here
 ```
 
 ## Development
