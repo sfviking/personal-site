@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eirik</title>
+  <meta name="description" content="A personal corner of the internet: travel guides to Pacifica, San Francisco and Norway, notes on things I worked out the hard way, and a few spare-time projects.">
+  <link rel="canonical" href="https://www.oeyo.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Eirik">
+  <meta property="og:title" content="Eirik">
+  <meta property="og:description" content="A personal corner of the internet: travel guides to Pacifica, San Francisco and Norway, notes on things I worked out the hard way, and a few spare-time projects.">
+  <meta property="og:url" content="https://www.oeyo.net/">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -20,7 +28,9 @@
 </head>
 <body>
 
-  <nav class="nav">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <nav class="nav" aria-label="Main">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">Home</a>
       <ul class="nav__links">
@@ -31,7 +41,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main">
     <section class="hero hero--home">
       <div class="hero__content">
         <p class="hero__eyebrow">A personal corner of the internet</p>
@@ -39,7 +49,7 @@
         <p class="hero__subtitle">
           Places that feel like home, food worth traveling for, and the kind of experiences that stay with you.
         </p>
-        <a href="travel/index.html" class="btn btn--outline" style="color:white; border-color: rgba(255,255,255,0.4);">
+        <a href="travel/index.html" class="btn btn--on-dark">
           Explore Travel &rarr;
         </a>
       </div>
@@ -79,6 +89,45 @@
               </div>
               <span class="dest-preview-card__dot dot--norway"></span>
             </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section--alt">
+      <div class="container">
+        <div class="home-section__grid home-section__grid--top">
+          <div>
+            <p class="home-section__label">Notes</p>
+            <h2 class="home-section__title home-section__title--sm">Things I've figured out</h2>
+            <ul class="home-list">
+              <li>
+                <a href="notes.html#adding-subwoofer">
+                  <span class="home-list__name">Adding a subwoofer to the Apple Studio Display</span>
+                  <span class="home-list__desc">Audio &middot; One virtual device, two outputs, and a $10 fix for the hum.</span>
+                </a>
+              </li>
+            </ul>
+            <a href="notes.html" class="text-link">All notes &rarr;</a>
+          </div>
+          <div>
+            <p class="home-section__label">Projects</p>
+            <h2 class="home-section__title home-section__title--sm">What I'm working on</h2>
+            <ul class="home-list">
+              <li>
+                <a href="https://playground-finder.fly.dev/?utm_source=oeyo.net&amp;utm_medium=referral&amp;utm_campaign=home" target="_blank" rel="noopener">
+                  <span class="home-list__name">Playground Finder</span>
+                  <span class="home-list__desc">Find the best playground for right now, not just the closest one.</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://solarsmartcharge.us/?utm_source=oeyo.net&amp;utm_medium=referral&amp;utm_campaign=home" target="_blank" rel="noopener">
+                  <span class="home-list__name">SolarSmartCharge</span>
+                  <span class="home-list__desc">Charge your Tesla from rooftop solar instead of the grid.</span>
+                </a>
+              </li>
+            </ul>
+            <a href="about.html" class="text-link">More about these &rarr;</a>
           </div>
         </div>
       </div>
