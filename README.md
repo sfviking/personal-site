@@ -20,6 +20,7 @@ study.html          Study guide (unlisted, noindex)
 css/
   style.css         All styles
 images/             Hero photos (see images/README.md)
+  share/            1200x630 link-preview cards (og:image), one per public page
 robots.txt          Points crawlers at the sitemap
 sitemap.xml         Indexable pages; add new pages here
 ```
